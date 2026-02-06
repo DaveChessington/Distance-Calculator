@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{%block title%}Distancia{%endblock%}
+{%block body%}
+<div class="jumbotron jumbotron-fluid">
+    <h1 class="display-4">Distance Calculator <i class="bi bi-calculator-fill"></i></h1>
+    <p class="lead">Calculates the Euclidean distance between two points in a 2D Cartesian plane.</p>
+</div>
+
+
+
+<blockquote class="blockquote">Feel free to input different coordinates to get different results and explore their
+    graphical representation!</blockquote>
+
+<form action="/distance/get_result" method="get" class="row g-3 needs-validation" novalidate>
+    <div class="d-flex flex-row justify-content-center">
+        <div>
+            <label class="form-label">Coordinates for P1:</label>
+            <div class="input-group mb-3 has-validation">
+                <span class="input-group-text">x</span><input type="number" class="form-control" name="x_1" required>
+                <div class="invalid-feedback">
+                    Please enter a number.
+                </div>
+                <div class="valid-feedback">
+                    Looks good!
+                </div>
+            </div>
+
+            <div class="input-group mb-3 has-validation">
+                <span class="input-group-text">y</span><input type="number" class="form-control" name="y_1" required>
+                <div class="invalid-feedback">
+                    Please enter a number.
+                </div>
+                <div class="valid-feedback">
+                    Looks good!
+                </div>
+            </div>
+        </div>
+
+        <div>
+            <label class="form-label">Coordinates for P2:</label>
+            <div class="input-group mb-3 has-validation">
+                <span class="input-group-text">x</span><input type="number" class="form-control" name="x_2" required>
+                <div class="invalid-feedback">
+                    Please enter a number.
+                </div>
+                <div class="valid-feedback">
+                    Looks good!
+                </div>
+            </div>
+
+            <div class="input-group mb-3 has-validation">
+                <span class="input-group-text">y</span><input type="number" class="form-control" name="y_2" required>
+                <div class="invalid-feedback">
+                    Please enter a number.
+                </div>
+                <div class="valid-feedback">
+                    Looks good!
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <input type="submit">
+</form>
+
+{% with messages = get_flashed_messages() %} <!--Call Flask’s get_flashed_messages() and retrieve messages-->
+{% if messages %}
+<script>
+    alert("{{ messages[0] }}");
+</script>
+{% endif %}
+{% endwith %}
+
+
+<script>
+    (() => {
+        'use strict'
+        const forms = document.querySelectorAll('.needs-validation')
+
+        Array.from(forms).forEach(form => {
+            form.addEventListener('submit', event => {
+                if (!form.checkValidity()) {
+                    event.preventDefault()
+                    event.stopPropagation()
+                }
+                form.classList.add('was-validated')
+            }, false)
+        })
+    })()
+</script>
+
+
+{%endblock%}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block title %}Distance Result{% endblock %}
+
+{% block body %}
+
+<h2 class="text-center mb-4">Distance between points</h2>
+
+<div class="mt-4">
+    {{ result}}
+    <img src="data:image/png;base64,{{ img }}" class="img-fluid">
+</div>
+
+<a href="{{ url_for('distance') }}" class="btn btn-secondary mt-4">
+    Back
+</a>
+
+{% endblock %}

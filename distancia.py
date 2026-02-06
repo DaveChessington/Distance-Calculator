@@ -5,8 +5,8 @@ import matplotlib.pyplot as plt
 import matplotlib
 matplotlib.use("Agg")
 
-import io
-import base64
+import io #provides the core tools for working with input/output (I/O) streams
+import base64 #encode binary data (like images, audio, or encrypted files) into printable ASCII characters
 
 class Punto:
     def __init__(self,x:float,y:float):
@@ -38,9 +38,10 @@ class Punto:
                 'enable_dollar_delimiter': True
             }
         })'''
+        #extension to support latex expressions pip install python-markdown-math
 
         return result.replace("\n", "<br>")
-        #extension to support latex expressions pip install python-markdown-math
+        
         
     def graph(self):
         plt.scatter(self.x,self.y)
@@ -71,12 +72,15 @@ class Punto:
         plt.ylabel("Y Axis")
         plt.grid(True)
         plt.legend()
-        buf = io.BytesIO()
-        plt.savefig(buf, format="png")
+        buf = io.BytesIO() #creates an in-memory file, store the image data in your computer's RAM temporarily"
+        plt.savefig(buf, format="png") #save the chart into that memory buffer
         plt.close()
 
-        buf.seek(0)
+        buf.seek(0) #moves the cursor back to the very beginning so you can start reading the data from the start.
         img_base64 = base64.b64encode(buf.read()).decode("utf-8")
+        #buf.read(): Reads the raw binary image data from memory.
+        #base64.b64encode(...): Converts those raw bytes into a Base64 encoded string.
+        #.decode("utf-8"): Converts the resulting Base64 bytes into a standard Python string so it's easy to handle (e.g., to put in a JSON object or HTML tag).
         return img_base64
 
 """
